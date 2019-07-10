@@ -5,14 +5,15 @@
 3. Edit the _Dockerfile_ and replace the _uid_ and _gid_ `ARG` to the user id and group id you have assigned in the previous step
 4. Then replace all `COPY` commands with `COPY --chown=jenkins:jenkins`
 5. Then download all files from github specified with `COPY` command to the present directory
-6. Add RUN command to the end of the _Dockerfile_ to add execute permission. For eg: `RUN chmod 744 /usr/share/jenkins/ref/init.groovy.d/tcp-slave-agent-port.groovy && \
+6. Add RUN command to the end of the _Dockerfile_ to add execute permission. For eg: 
+`RUN chmod 744 /usr/share/jenkins/ref/init.groovy.d/tcp-slave-agent-port.groovy && \
     chmod 744 /usr/local/bin/jenkins-support && \
     chmod 744 /usr/local/bin/jenkins.sh && \
     chmod 744 /usr/local/bin/plugins.sh && \
     chmod 744 /usr/local/bin/install-plugins.sh`
 7. After that save and close _Dockerfile_ and run the command `docker build -t myjenkins .`
 8. Create docker-compose.yml with the following content
-   `ersion: '3.0'
+   `version: '3.0'
 services:
   jenkins:
     container_name: my-jenkins
